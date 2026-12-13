@@ -1,15 +1,18 @@
 /* ============ tokens ============ */
 :root {
-  --bg: #fbfaf7;
+  --bg: #fcf8f7;
   --surface: #ffffff;
-  --ink: #1b1a19;
-  --muted: #6b6862;
-  --line: #1b1a19;
-  --line-soft: #e4e1da;
-  --accent: #0f7b6c;
-  --accent-soft: #e3f2ef;
-  --code-bg: #f1efe9;
-  --code-kw: #b5338a;
+  --ink: #1f1413;
+  --muted: #75605f;
+  --line: #1f1413;
+  --line-soft: #ebdddb;
+  --accent: #a21a1b;
+  --accent-soft: #fbe9e7;
+  --code-bg: #f4ebea;
+  --code-kw: #8a2c5a;
+  --code-str: #4f6340;
+  --code-fn: #9a4a1f;
+  --code-num: #5c4f86;
 
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -20,15 +23,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #151413; --surface: #1d1c1a; --ink: #ebe8e2; --muted: #9a968e;
-    --line: #ebe8e2; --line-soft: #2e2c29; --accent: #4fd1b5; --accent-soft: #17302b;
-    --code-bg: #23221f; --code-kw: #f08bd0; color-scheme: dark;
+    --bg: #110908; --surface: #1a0f0e; --ink: #e6d3d1; --muted: #a98a88;
+    --line: #cab0ae; --line-soft: #311b1b; --accent: #f14e46; --accent-soft: #340907;
+    --code-bg: #1f1110; --code-kw: #ea93ae; --code-str: #b1c69e; --code-fn: #e57f4f; --code-num: #b7a9d2; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #151413; --surface: #1d1c1a; --ink: #ebe8e2; --muted: #9a968e;
-  --line: #ebe8e2; --line-soft: #2e2c29; --accent: #4fd1b5; --accent-soft: #17302b;
-  --code-bg: #23221f; --code-kw: #f08bd0; color-scheme: dark;
+  --bg: #110908; --surface: #1a0f0e; --ink: #e6d3d1; --muted: #a98a88;
+  --line: #cab0ae; --line-soft: #311b1b; --accent: #f14e46; --accent-soft: #340907;
+  --code-bg: #1f1110; --code-kw: #ea93ae; --code-str: #b1c69e; --code-fn: #e57f4f; --code-num: #b7a9d2; color-scheme: dark;
 }
 
 /* ============ base ============ */
@@ -130,10 +133,10 @@ h2.md-h::before, .prose h2::before { content: "##"; }
 /* syntax highlighting (Chroma, noClasses = false) — for both themes */
 .chroma { color: var(--ink); }
 .chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kc { color: var(--code-kw); }
-.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sd { color: var(--accent); }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sd { color: var(--code-str); }
 .chroma .c, .chroma .c1, .chroma .cm, .chroma .ch { color: var(--muted); font-style: italic; }
-.chroma .nf, .chroma .fm, .chroma .nc { color: #c4661f; }
-.chroma .m, .chroma .mi, .chroma .mf { color: #4f6fd6; }
+.chroma .nf, .chroma .fm, .chroma .nc { color: var(--code-fn); }
+.chroma .m, .chroma .mi, .chroma .mf { color: var(--code-num); }
 
 /* project cards — the same frames as in the sketch */
 .cards { display: grid; gap: 1.25rem; }
