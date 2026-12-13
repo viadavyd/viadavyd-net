@@ -1,0 +1,44 @@
+{{- /* Site tree styled as a file manager.
+       The headings of the current page unfold under it (TOC). */ -}}
+{{- $about := site.GetPage "/about" -}}
+<nav class="sidebar" aria-label="Site tree">
+  <p class="tree-root">~/{{ site.Title }}</p>
+  <ul class="tree">
+    <li>
+      <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>README.md</a>
+      {{- if .IsHome }}
+      <ul>
+        {{- range site.Params.homeSections }}
+        <li><a href="#{{ .id }}">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+
+    {{- with $about }}
+    <li>
+      <a href="{{ .RelPermalink }}"{{ if $.Eq . }} aria-current="page"{{ end }}>ABOUT.md</a>
+      {{- if $.Eq . }}{{ .TableOfContents }}{{ end }}
+    </li>
+    {{- end }}
+
+    {{- range site.Params.treeSections }}
+    {{- with site.GetPage . }}
+    <li>
+      <a class="dir" href="{{ .RelPermalink }}"{{ if $.Eq . }} aria-current="page"{{ end }}>{{ .Section }}/</a>
+      <ul>
+        {{- range first 6 .RegularPages }}
+        <li>
+          <a href="{{ .RelPermalink }}"{{ if $.Eq . }} aria-current="page"{{ end }}>{{ .Title }}</a>
+          {{- if $.Eq . }}{{ .TableOfContents }}{{ end }}
+        </li>
+        {{- end }}
+        {{- if gt (len .RegularPages) 6 }}
+        <li><a href="{{ .RelPermalink }}">… {{ sub (len .RegularPages) 6 }} more</a></li>
+        {{- end }}
+      </ul>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</nav>

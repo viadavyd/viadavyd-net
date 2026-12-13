@@ -1,0 +1,12 @@
+<header class="topbar">
+  <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <span class="filename">{{ partial "filename.html" . }}</span>
+  <nav class="topnav" aria-label="Main menu">
+    {{- range site.Menus.main }}
+    <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark theme" title="Dark / Light">
+      <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+    </button>
+  </nav>
+</header>

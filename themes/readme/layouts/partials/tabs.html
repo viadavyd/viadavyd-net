@@ -1,0 +1,8 @@
+{{- /* "Default / Long" switch as on leerob.com, styled as file tabs */ -}}
+{{- $about := site.GetPage "/about" -}}
+<nav class="tabs" aria-label="Short or long version">
+  <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>README.md <small>short</small></a>
+  {{- with $about }}
+  <a href="{{ .RelPermalink }}"{{ if $.Eq . }} aria-current="page"{{ end }}>ABOUT.md <small>long</small></a>
+  {{- end }}
+</nav>

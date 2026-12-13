@@ -1,0 +1,44 @@
+baseURL = "https://viadavyd.net/"
+title = "viadavyd.net"
+theme = "readme"
+defaultContentLanguage = "en"
+locale = "en"
+enableRobotsTXT = true
+capitalizeListTitles = false
+
+[params]
+  description = "Viacheslav Davydenko (David Vane) — backend, CLI tools, web apps. Blog and contacts."
+  # Home page sections — the tree on the left of / is built from these
+  homeSections = [
+    { id = "me",       name = "Me" },
+    { id = "projects", name = "Projects" },
+    { id = "skills",   name = "Skills" },
+    { id = "posts",    name = "Posts" },
+    { id = "about",    name = "About" },
+  ]
+  # Sections (content/… folders) shown in the tree as directories
+  treeSections = ["blog"]
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 10
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 20
+  [[menus.main]]
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 30
+
+[taxonomies]
+  tag = "tags"
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[markup.highlight]
+  noClasses = false   # code colors come from CSS and switch with the theme

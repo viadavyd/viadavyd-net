@@ -1,0 +1,12 @@
+{{- /* Name of the current page's "file" — shown in the middle of the header */ -}}
+{{- $name := .Title -}}
+{{- if .IsHome -}}
+  {{- $name = "README.md" -}}
+{{- else if .Params.filename -}}
+  {{- $name = .Params.filename -}}
+{{- else if .IsSection -}}
+  {{- $name = printf "%s/" .Section -}}
+{{- else if and .File .Section -}}
+  {{- $name = printf "%s/%s" .Section .File.LogicalName -}}
+{{- end -}}
+{{- return $name -}}

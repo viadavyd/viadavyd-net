@@ -1,0 +1,6 @@
+- group: Languages
+  items: [Python, SQL, C#, Bash, Lua]
+- group: Backend
+  items: [Django, FastAPI, PostgreSQL, Celery]
+- group: Tools
+  items: [Git, Docker, GitHub Actions, pytest, Make, Linux, Neovim]

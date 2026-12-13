@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile -}}
+{{ partial "tabs.html" . }}
+
+<article class="readme">
+  <section id="me">
+    <h1 class="md-h">{{ $p.name }}{{ with $p.alias }} <span class="alias">({{ . }})</span>{{ end }}</h1>
+    <p class="tagline">
+      <strong>{{ $p.role }}</strong>
+      {{- range $p.stack }} · {{ . }}{{ end }}
+      {{- with $p.location }} · {{ . }}{{ end }}
+    </p>
+    <div class="prose">{{ .Content }}</div>
+  </section>
+
+  {{- with where hugo.Data.projects "featured" true }}
+  <section id="projects">
+    <h2 class="md-h">Featured projects</h2>
+    <div class="cards">
+      {{- range . }}
+      <article class="card">
+        <h3>
+          <a href="{{ .repo }}">{{ .name }}</a>
+          {{- with .demo }} <span class="sep">·</span> <a class="demo" href="{{ . }}">Live demo ↗</a>{{ end }}
+        </h3>
+        <div class="card-body">{{ .description | markdownify }}</div>
+        {{- with .stack }}
+        <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section id="skills">
+    <h2 class="md-h">Skills</h2>
+    <ul class="skills">
+      {{- range hugo.Data.skills }}
+      <li><strong>{{ .group }}:</strong> {{ delimit .items ", " }}</li>
+      {{- end }}
+    </ul>
+  </section>
+
+  {{- with first 5 (where site.RegularPages "Section" "blog") }}
+  <section id="posts">
+    <h2 class="md-h">Latest posts</h2>
+    {{ partial "post-list.html" . }}
+    <p><a href="{{ "/blog/" | relURL }}">All posts →</a></p>
+  </section>
+  {{- end }}
+
+  <section id="about">
+    <h2 class="md-h">About</h2>
+    <p>See more about me in <a href="{{ "/about/" | relURL }}"><code>ABOUT.md</code></a>.</p>
+  </section>
+</article>
+{{ end }}

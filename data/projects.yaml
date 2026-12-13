@@ -1,0 +1,14 @@
+# featured: true — shown on the home page.
+# description supports Markdown.
+- name: VWKanban
+  repo: https://github.com/viadavyd/vwkanban
+  description: "A GitHub README-style description: what it is, who it's for and why it's interesting."
+  stack: [Django, PostgreSQL, Celery]
+  featured: true
+
+- name: Gouache
+  repo: https://github.com/viadavyd/gouache
+  demo: https://viadavyd.github.io/gouache/
+  description: A GitHub README-style description.
+  stack: [JavaScript]
+  featured: true

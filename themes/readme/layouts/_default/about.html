@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "tabs.html" . }}
+<article class="readme">
+  <h1 class="md-h">{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

@@ -1,0 +1,35 @@
+{{- $p := hugo.Data.profile -}}
+<aside class="profile" aria-label="Profile">
+  <img class="avatar" src="{{ $p.avatar | relURL }}" alt="{{ $p.name }}" width="320" height="320" loading="lazy">
+
+  <section class="card-contacts">
+    <h2>Contacts</h2>
+    <dl class="kv">
+      {{- range $p.contacts }}
+      <dt>{{ .label }}</dt>
+      <dd><a href="{{ .url }}">{{ .text }}</a></dd>
+      {{- end }}
+    </dl>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <dl class="kv">
+      {{- range $p.links }}
+      <dt>{{ .label }}</dt>
+      <dd><a href="{{ .url }}" rel="me noopener" target="_blank">{{ .text }}</a></dd>
+      {{- end }}
+    </dl>
+  </section>
+
+  {{- with site.Taxonomies.tags }}
+  <section>
+    <h2>Tags</h2>
+    <ul class="tags">
+      {{- range .ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</aside>

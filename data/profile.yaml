@@ -1,0 +1,30 @@
+# Everything "about me" in one place: templates read from here,
+# so the README page and the right column always match.
+name: Viacheslav Davydenko
+alias: David Vane
+role: Software Engineering student
+stack: [Python, Django, FastAPI, PostgreSQL]
+location: Ukraine
+avatar: /img/avatar.svg   # replace with /img/avatar.jpg
+
+contacts:
+  - label: email
+    text: hello@viadavyd.net
+    url: mailto:hello@viadavyd.net
+  - label: telegram
+    text: "@viadavyd"
+    url: https://t.me/viadavyd
+
+links:
+  - label: github
+    text: viadavyd
+    url: https://github.com/viadavyd
+  - label: telegram channel
+    text: "@channel"
+    url: https://t.me/channel
+  - label: instagram
+    text: "@viadavyd"
+    url: https://instagram.com/viadavyd
+  - label: linkedin
+    text: in/viadavyd
+    url: https://linkedin.com/in/viadavyd

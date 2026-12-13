@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="readme">
+  <h1 class="md-h">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  {{- if eq .Kind "taxonomy" }}
+  <ul class="tags tags-big">
+    {{- range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  {{- range .Pages.GroupByDate "2006" }}
+  <h2 class="md-h">{{ .Key }}</h2>
+  {{ partial "post-list.html" .Pages }}
+  {{- end }}
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,15 @@
+<footer class="footer">
+  <span>© {{ now.Year }} {{ hugo.Data.profile.name }}</span>
+  <span>built with <a href="https://gohugo.io">Hugo</a>{{ with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}</span>
+</footer>
+<script>
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", function () {
+    var root = document.documentElement;
+    var current = root.dataset.theme === "auto"
+      ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : root.dataset.theme;
+    var next = current === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>

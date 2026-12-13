@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="md-h">{{ .Title }}</h1>
+  <p class="meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    · {{ .ReadingTime }} min read
+    {{- range .GetTerms "tags" }} · <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+  </p>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}
