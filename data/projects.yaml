@@ -2,13 +2,22 @@
 # description supports Markdown.
 - name: VWKanban
   repo: https://github.com/viadavyd/vwkanban
-  description: "A GitHub README-style description: what it is, who it's for and why it's interesting."
-  stack: [Django, PostgreSQL, Celery]
+  description: |
+    Keyboard-first (vim-style) kanban board with real-time collaboration, self-hosted with one `docker compose up`.
+
+    - Edits sync live between users
+    - Backend, frontend and end-to-end tests run in GitHub Actions
+    - Fits on a 1 GB server
+  stack: [Python, FastAPI, PostgreSQL, Docker]
   featured: true
 
 - name: Gouache
   repo: https://github.com/viadavyd/gouache
   demo: https://viadavyd.github.io/gouache/
-  description: A GitHub README-style description.
-  stack: [JavaScript]
+  description: |
+    A small paint studio in the browser, with no dependencies and no build step.
+
+    - Brushes, shapes, fill, text, selections and undo/redo
+    - Supports pen pressure, autosave and PNG export
+  stack: [Canvas, HTML, CSS]
   featured: true

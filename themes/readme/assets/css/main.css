@@ -149,6 +149,8 @@ h2.md-h::before, .prose h2::before { content: "##"; }
 .card .sep { color: var(--muted); }
 .card .demo { font-size: .9rem; font-family: var(--mono); color: var(--accent); }
 .card-body p { margin: 0; color: var(--muted); }
+.card-body ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.card-body li::marker { content: "- "; font-family: var(--mono); color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .8rem 0 0; padding: 0; }
 .chips li { font-family: var(--mono); font-size: .78rem; padding: .1rem .5rem; border: 1px solid var(--line-soft); border-radius: 999px; }
 
