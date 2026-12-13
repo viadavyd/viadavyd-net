@@ -35,5 +35,5 @@ Requires Hugo ≥ 0.158 (extended is not needed).
 
 ## Deployment
 
-The simplest options are Cloudflare Pages or Netlify (build: `hugo --minify`, output: `public`),
-or GitHub Pages with the official Hugo workflow. Then add a CNAME to the host in the domain's DNS.
+Every push to `main` builds the site and publishes it to GitHub Pages
+(`.github/workflows/hugo.yml`). The Hugo version is pinned there.
