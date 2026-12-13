@@ -9,8 +9,8 @@ avatar: /img/avatar.svg   # replace with /img/avatar.jpg
 
 contacts:
   - label: email
-    text: hello@viadavyd.net
-    url: mailto:hello@viadavyd.net
+    text: ping@viadavyd.net
+    url: mailto:ping@viadavyd.net
   - label: telegram
     text: "@viadavyd"
     url: https://t.me/viadavyd
@@ -20,8 +20,8 @@ links:
     text: viadavyd
     url: https://github.com/viadavyd
   - label: telegram channel
-    text: "@channel"
-    url: https://t.me/channel
+    text: "@viadavydnet"
+    url: https://t.me/viadavydnet
   - label: instagram
     text: "@viadavyd"
     url: https://instagram.com/viadavyd
